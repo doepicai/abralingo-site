@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/play/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="description" content="Your First Crossing — Playable Arabic Odyssey demo on Dubai Creek by AbraLingo.">
+  <meta name="theme-color" content="#101c2b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AbraLingo Demo">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Your First Crossing · AbraLingo</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #101c2b;
+      color: #fff4dc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    #demo-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, #17354a 0%, #101c2b 75%);
+      z-index: 9999;
+      transition: opacity 0.25s ease;
+    }
+    #demo-loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-badge {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d7ad55;
+      margin-bottom: 10px;
+    }
+    .loader-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #fff4dc;
+    }
+    .loader-sub {
+      font-size: 14px;
+      color: #f1e1bc;
+      max-width: 300px;
+      line-height: 1.45;
+      margin: 0 0 22px;
+    }
+    .loader-bar {
+      width: 200px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(215, 173, 85, 0.2);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .loader-bar::after {
+      content: "";
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: #f0cd7a;
+      border-radius: 999px;
+      animation: slide 1.2s ease-in-out infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .loader-back {
+      color: #f0cd7a;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid rgba(215, 173, 85, 0.45);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="demo-loader" role="status" aria-live="polite">
+    <div class="loader-badge">AbraLingo · Playable Demo</div>
+    <h1 class="loader-title">Your First Crossing</h1>
+    <p class="loader-sub">Preparing the Dubai Creek pier, voices, and souk…</p>
+    <div class="loader-bar" aria-hidden="true"></div>
+    <a class="loader-back" href="../#demo">← Back to AbraLingo</a>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('demo-loader');
+      if (loader) {
+        loader.classList.add('hidden');
+        setTimeout(function () { loader.remove(); }, 300);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
